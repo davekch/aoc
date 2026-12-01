@@ -44,12 +44,8 @@ linesWith :: (String -> a) -> String -> [a]
 linesWith f = map f . lines
 
 
-counter :: (Ord a, Foldable t) => t a -> Map a Int
-counter = foldl count Map.empty
-    where
-        count map next
-            | next `Map.member` map = Map.insert next (map Map.! next + 1) map
-            | otherwise = Map.insert next 1 map
+counter :: Ord a => [a] -> Map a Int
+counter = Map.fromListWith (+) . (flip zip) [1, 1..]
 
 
 -- check whether all elements in a list are unique

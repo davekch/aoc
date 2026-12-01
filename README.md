@@ -77,7 +77,7 @@ $ python init.py -l hs
 $ cd dayXX
 $ stack build
 $ stack exec dayXX
-$ stack ghci :dayXX   # repl
+$ stack ghci :dayXX   # repl; use `:r` to reload
 ```
 
 Run tests with `stack exec dayXX -- --test`.
