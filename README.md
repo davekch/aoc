@@ -77,11 +77,12 @@ $ python init.py -l hs
 $ cd dayXX
 $ stack build
 $ stack exec dayXX
+$ stack ghci :dayXX   # repl
 ```
 
-Run tests with `dayXX --test`.
+Run tests with `stack exec dayXX -- --test`.
 
-You can also run only part one or two with `dayXX --part 1`.
+You can also run only part one or two with `stack exec dayXX -- --part 1`.
 
 Utilities are in `utils/hs`
 
