@@ -9,6 +9,8 @@ import Data.List
 import Data.List.Split (splitOn)
 import qualified Data.Set as Set
 import Data.Set (Set)
+import qualified Data.Map as Map
+import Data.Map (Map)
 import Text.Read
 
 
@@ -40,6 +42,14 @@ takeEvery n (x:ls) = x : takeEvery n (drop (n-1) ls)
 
 linesWith :: (String -> a) -> String -> [a]
 linesWith f = map f . lines
+
+
+counter :: (Ord a, Foldable t) => t a -> Map a Int
+counter = foldl count Map.empty
+    where
+        count map next
+            | next `Map.member` map = Map.insert next (map Map.! next + 1) map
+            | otherwise = Map.insert next 1 map
 
 
 -- check whether all elements in a list are unique
