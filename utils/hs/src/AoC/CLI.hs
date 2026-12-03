@@ -1,6 +1,6 @@
 module AoC.CLI where
 
-import AoC (getInput, test)
+import AoC (getInput, test, TestResult)
 import Options.Applicative
 
 
@@ -38,9 +38,9 @@ printPart part solution = do
     putStr $ "Part " ++ (show part) ++ ": "
     print solution
 
-main'' :: (Show b, Show c, Eq b, Eq c) =>
-    (String -> a) -> (a -> b) -> (a -> c) -> String -> b -> c -> CLIOptions -> IO ()
-main'' parse solve1 solve2 _ _ _ (CLIOptions p False) = do
+main'' :: (Show d, Show b, Show c, Eq b, Eq c) =>
+    (String -> a) -> (a -> b) -> (a -> c) -> TestResult d b -> TestResult d c -> CLIOptions -> IO ()
+main'' parse solve1 solve2 _ _ (CLIOptions p False) = do
     parsed <- parse <$> getInput
     case p of
         1 -> printPart 1 (solve1 parsed)
@@ -48,18 +48,15 @@ main'' parse solve1 solve2 _ _ _ (CLIOptions p False) = do
         _ -> (do
             printPart 1 (solve1 parsed)
             printPart 2 (solve2 parsed))
-main'' parse solve1 solve2 testdata testresult1 testresult2 (CLIOptions p True) =
+main'' parse solve1 solve2 test1 test2 (CLIOptions p True) =
     case p of
         1 -> printPart 1 test1
         2 -> printPart 2 test2
         _ -> (do
             printPart 1 test1
             printPart 2 test2)
-    where
-        test1 = test (solve1 . parse) testresult1 testdata
-        test2 = test (solve2 . parse) testresult2 testdata
 
 
-main' :: (Show b, Show c, Eq b, Eq c) =>
-    (String -> a) -> (a -> b) -> (a -> c) -> String -> b -> c -> IO ()
-main' parse solve1 solve2 testdata testresult1 testresult2 = (main'' parse solve1 solve2 testdata testresult1 testresult2) =<< clioptions
+main' :: (Show d, Show b, Show c, Eq b, Eq c) =>
+    (String -> a) -> (a -> b) -> (a -> c) -> TestResult d b -> TestResult d c -> IO ()
+main' parse solve1 solve2 test1 test2 = (main'' parse solve1 solve2 test1 test2) =<< clioptions

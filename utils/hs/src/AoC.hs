@@ -5,26 +5,27 @@ getInput :: IO String
 getInput = readFile "input.txt"
 
 
-data TestResult a = Ok | Fail a a
+data TestResult a b = Ok | Fail a b b
 
-instance (Show a) => Show (TestResult a) where
+instance (Show a, Show b) => Show (TestResult a b) where
     show Ok = "Test passed."
-    show (Fail a b) = "Test failed! Expected " ++ show a ++ " but got " ++ show b
+    show (Fail d r1 r2) = "Test failed! Expected " ++ show r1 ++ " but got " ++ show r2 ++ " for testcase " ++ show d
 
-instance Semigroup (TestResult a) where
-    (Fail a b) <> _ = Fail a b
-    _ <> (Fail a b) = Fail a b
+instance Semigroup (TestResult a b) where
+    (Fail d a b) <> _ = Fail d a b
+    _ <> (Fail d a b) = Fail d a b
     _ <> _ = Ok
 
--- to test multiple tests at once, do
--- mconcat $ zipWith (test f) expectedlist argslist
-instance Monoid (TestResult a) where
+instance Monoid (TestResult a b) where
     mempty = Ok
 
 
-test :: (Eq b) => (a -> b) -> b -> a -> TestResult b
-test f expected x
+test :: (Eq b) => (a -> b) -> a -> b -> TestResult a b
+test f x expected
     | out == expected = Ok
-    | otherwise = Fail expected out
+    | otherwise = Fail x expected out
     where
         out = f x
+
+testMany :: (Eq b) => (a -> b) -> [a] -> [b] -> TestResult a b
+testMany f testcases expecteds = mconcat $ zipWith (test f) testcases expecteds

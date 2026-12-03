@@ -20,8 +20,11 @@ solve2 :: Parsed -> Sol2
 solve2 parsed = undefined
 
 
-testdata = [r||]
-testresult1 = 0
-testresult2 = 0
+testcases_p1 = [[r||]]
+testresults_p1 = [0]
+testcases_p2 = testcases_p1
+testresults_p2 = [0]
+test1 = testMany (solve1 . parse) testcases_p1 testresults_p1
+test2 = testMany (solve2 . parse) testcases_p2 testresults_p2
 
-main = main' parse solve1 solve2 testdata testresult1 testresult2
+main = main' parse solve1 solve2 test1 test2
