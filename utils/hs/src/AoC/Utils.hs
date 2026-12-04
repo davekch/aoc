@@ -40,6 +40,13 @@ takeEvery n [] = []
 takeEvery n (x:ls) = x : takeEvery n (drop (n-1) ls)
 
 
+-- zipWith but append the rest of the longer list with f' mapped on it
+zipWithLong :: (a -> b) -> (a -> a -> b) -> [a] -> [a] -> [b]
+zipWithLong f' _ a [] = map f' a
+zipWithLong f' _ [] b = map f' b
+zipWithLong f' f (a:as) (b:bs) = f a b : zipWithLong f' f as bs
+
+
 linesWith :: (String -> a) -> String -> [a]
 linesWith f = map f . lines
 
