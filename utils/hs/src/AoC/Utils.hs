@@ -133,5 +133,10 @@ baseCoefficients :: Int -> Int -> [Int]
 baseCoefficients n x = reverse $ baseCoefficients' n 0 x
     where
         baseCoefficients' n i x
+            | x == 0 = [0]
             | n ^ i > x = []
             | otherwise = (x `div` (n^i)) `mod` n : baseCoefficients' n (i+1) x
+
+-- the inverse of baseCoefficients
+fromBaseCoefficients :: Int -> [Int] -> Int
+fromBaseCoefficients n cs = sum $ zipWith (\m c -> c * n^m) [0..] (reverse cs)
