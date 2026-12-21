@@ -1,3 +1,8 @@
+import numpy as np
+from numpy.typing import NDArray
+from typing import Self
+
+
 def manhattan(p1, p2):
     """
     manhattan distance between two n-D points of any iterable type
@@ -35,6 +40,9 @@ class Vec:
     def y(self):
         return self.coords[1]
 
+    def as_np(self) -> NDArray:
+        return np.array(self.coords)
+
     def __iter__(self):
         return iter(self.coords)
 
@@ -71,6 +79,16 @@ class Vec:
     def dist2(self, other):
         """pythagorean distance squared"""
         return sum([(x1 - x2)**2 for x1, x2 in zip(self, other)])
+
+    def rotate(self, matrix: NDArray) -> Self:
+        new = matrix @ self.as_np()
+        return Vec(*new)
+
+    def rot90(self) -> Self:
+        """rotate 90 degrees clockwise"""
+        # note that the rotation matrix here is actually counter-clockwise because
+        # our coordinate system is mirrored (see Direction)
+        return self.rotate(np.array([[0, -1], [1, 0]]))
 
 
 class Direction:
@@ -116,3 +134,4 @@ def neighbours8(p: Vec) -> list[Vec]:
             Direction.NW,
         ]
     ]
+
