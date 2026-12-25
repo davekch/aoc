@@ -80,15 +80,29 @@ class Vec:
         """pythagorean distance squared"""
         return sum([(x1 - x2)**2 for x1, x2 in zip(self, other)])
 
-    def rotate(self, matrix: NDArray) -> Self:
+    def rotate(self, angle: float) -> Self:
+        """clockwise rotation in a mirrored coordinate system (y-axis points down)"""
+        matrix = np.array([
+            [np.cos(angle), -np.sin(angle)],
+            [np.sin(angle), np.cos(angle)]
+        ])
         new = matrix @ self.as_np()
         return Vec(*new)
 
     def rot90(self) -> Self:
         """rotate 90 degrees clockwise"""
-        # note that the rotation matrix here is actually counter-clockwise because
-        # our coordinate system is mirrored (see Direction)
-        return self.rotate(np.array([[0, -1], [1, 0]]))
+        return self.rotate(np.pi/2).snap_to_int()
+
+    def angle(self, other: Vec) -> float:
+        return np.acos(self.dot(other) / np.sqrt(self.abs2() * other.abs2()))
+
+    def snap_to_int(self) -> Self:
+        """return a vector of ints, making sure that the original vector is almost int"""
+        arr = self.as_np()
+        rounded = np.round(arr).astype(int)
+        if not np.isclose(rounded, arr).all():
+            raise ValueError(f"cannot snap to int: {arr} is not close enough")
+        return Vec(*rounded)
 
 
 class Direction:
@@ -134,4 +148,3 @@ def neighbours8(p: Vec) -> list[Vec]:
             Direction.NW,
         ]
     ]
-
